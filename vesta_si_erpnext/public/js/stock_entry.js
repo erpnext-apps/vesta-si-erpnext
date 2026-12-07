@@ -85,7 +85,7 @@ frappe.ui.form.on("Stock Entry Detail", {
 								row.t_warehouse) {
 							frappe.model.set_value(cdt, cdn, {
 								"item_code": data.item_code,
-								"is_scrap_item": 1,
+								"secondary_item_type": "Scrap",
 								"is_finished_item": 0,
 								"bom_no": ""
 							});
