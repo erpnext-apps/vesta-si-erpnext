@@ -24,7 +24,7 @@ class CustomStockEntry(StockEntry):
 			production_item, wo_qty = wo_details
 
 		for d in self.get("items"):
-			if d.is_scrap_item:
+			if d.secondary_item_type == "Scrap":
 				scrap_items.append(d.item_code)
 
 			if d.is_finished_item:
@@ -96,7 +96,7 @@ def update_item_code_in_batch(doc):
 		if not row.batch_no: continue
 
 		batch_item_code = frappe.get_cached_value("Batch", row.batch_no, "item")
-		if ((row.is_finished_item or row.is_scrap_item) and row.batch_no
+		if ((row.is_finished_item or row.secondary_item_type == "Scrap") and row.batch_no
 			and batch_item_code != row.item_code):
 
 			make_batch(frappe._dict({
